@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>幸福经济学 · 内求：知、行、感合一</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+  :root {
+    --bg-deep: #0a0a0f;
+    --bg-card: rgba(255, 255, 255, 0.04);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-glow: rgba(255, 215, 120, 0.06);
+    --gold: #d4a853;
+    --gold-light: #f0d68a;
+    --gold-pale: rgba(212, 168, 83, 0.15);
+    --accent-zhi: #5ba0d0;
+    --accent-xing: #6fbf8b;
+    --accent-gan: #d4846a;
+    --text-primary: #e8e4dd;
+    --text-secondary: #9a958a;
+    --text-muted: #5e5a52;
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 10px;
+    --transition: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, sans-serif;
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    line-height: 1.8;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Ambient background */
+  .bg-ambient {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  }
+  .bg-orb {
+    position: absolute; border-radius: 50%; filter: blur(160px); opacity: 0.12;
+  }
+  .bg-orb-1 { width: 800px; height: 800px; background: radial-gradient(circle, #d4a853, transparent); top: -200px; right: -200px; }
+  .bg-orb-2 { width: 600px; height: 600px; background: radial-gradient(circle, #5ba0d0, transparent); bottom: 10%; left: -150px; }
+  .bg-orb-3 { width: 500px; height: 500px; background: radial-gradient(circle, #d4846a, transparent); top: 60%; right: -100px; }
+  .bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* Main container */
+  .main {
+    max-width: 960px; margin: 0 auto; padding: 0 32px 100px;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center; padding: 100px 0 60px; position: relative;
+  }
+  .hero-badge {
+    display: inline-block; padding: 6px 24px; border-radius: 100px;
+    background: var(--glass-border); color: var(--gold-light); font-size: 14px;
+    letter-spacing: 4px; margin-bottom: 32px; border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  }
+  .hero h1 {
+    font-family: 'Noto Serif SC', serif; font-size: clamp(36px, 5vw, 56px);
+    font-weight: 900; letter-spacing: 8px; margin-bottom: 20px;
+    background: linear-gradient(135deg, #f0d68a 0%, #d4a853 30%, #c9953f 60%, #f0d68a 100%);
+    background-size: 200% 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; animation: shimmer 4s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .hero-subtitle {
+    font-size: 20px; color: var(--text-secondary); font-weight: 300; letter-spacing: 6px;
+    margin-bottom: 40px;
+  }
+  .hero-deco {
+    width: 1px; height: 60px; background: linear-gradient(transparent, var(--gold), transparent);
+    margin: 0 auto 40px;
+  }
+
+  /* Glass card base */
+  .glass-card {
+    background: var(--bg-card); border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px);
+    padding: 48px 44px; margin-bottom: 28px;
+    transition: var(--transition); position: relative; overflow: hidden;
+  }
+  .glass-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  }
+  .glass-card:hover {
+    border-color: rgba(255,255,255,0.14);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.3), 0 0 80px var(--glass-glow);
+  }
+
+  /* Overview section */
+  .section-label {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 6px;
+    color: var(--text-muted); margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Noto Serif SC', serif; font-size: 28px; font-weight: 700;
+    margin-bottom: 24px; color: var(--text-primary);
+  }
+  .overview-text {
+    color: var(--text-secondary); font-size: 16px; line-height: 2;
+  }
+
+  /* Three pillars grid */
+  .pillars-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    margin: 40px 0;
+  }
+  @media (max-width: 768px) { .pillars-grid { grid-template-columns: 1fr; } }
+
+  .pillar-card {
+    background: var(--bg-card); border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg); padding: 40px 32px; text-align: center;
+    backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px);
+    transition: var(--transition); position: relative; overflow: hidden;
+  }
+  .pillar-card::after {
+    content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(circle at center, var(--pillar-glow), transparent 70%);
+    opacity: 0; transition: opacity 0.6s;
+  }
+  .pillar-card:hover { transform: translateY(-8px); border-color: rgba(255,255,255,0.2); }
+  .pillar-card:hover::after { opacity: 0.3; }
+  .pillar-card.zhi { --pillar-glow: rgba(91, 160, 208, 0.15); }
+  .pillar-card.xing { --pillar-glow: rgba(111, 191, 139, 0.15); }
+  .pillar-card.gan { --pillar-glow: rgba(212, 132, 106, 0.15); }
+  .pillar-icon {
+    width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 24px;
+    display: flex; align-items: center; justify-content: center; font-size: 28px;
+    font-family: 'Noto Serif SC', serif; font-weight: 900;
+  }
+  .zhi .pillar-icon { background: rgba(91, 160, 208, 0.12); color: var(--accent-zhi); border: 1px solid rgba(91, 160, 208, 0.25); }
+  .xing .pillar-icon { background: rgba(111, 191, 139, 0.12); color: var(--accent-xing); border: 1px solid rgba(111, 191, 139, 0.25); }
+  .gan .pillar-icon { background: rgba(212, 132, 106, 0.12); color: var(--accent-gan); border: 1px solid rgba(212, 132, 106, 0.25); }
+  .pillar-card h3 {
+    font-family: 'Noto Serif SC', serif; font-size: 22px; font-weight: 700; margin-bottom: 12px;
+  }
+  .zhi h3 { color: var(--accent-zhi); }
+  .xing h3 { color: var(--accent-xing); }
+  .gan h3 { color: var(--accent-gan); }
+  .pillar-card .pillar-sub {
+    font-size: 13px; color: var(--text-muted); letter-spacing: 3px; margin-bottom: 16px; text-transform: uppercase;
+  }
+  .pillar-card p {
+    font-size: 14px; color: var(--text-secondary); line-height: 1.7;
+  }
+  .pillar-quote {
+    margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 13px; font-style: italic; color: var(--text-muted);
+  }
+
+  /* Detail sections */
+  .detail-list { list-style: none; }
+  .detail-list li {
+    padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .detail-list li:last-child { border: none; }
+  .detail-num {
+    flex-shrink: 0; width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; font-size: 13px;
+    font-weight: 600; margin-top: 2px;
+  }
+  .detail-content h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; color: var(--text-primary); }
+  .detail-content p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+  .zhi-section .detail-num { background: rgba(91, 160, 208, 0.12); color: var(--accent-zhi); }
+  .xing-section .detail-num { background: rgba(111, 191, 139, 0.12); color: var(--accent-xing); }
+  .gan-section .detail-num { background: rgba(212, 132, 106, 0.12); color: var(--accent-gan); }
+
+  /* Quote block */
+  .quote-block {
+    margin: 32px 0; padding: 32px 40px; border-left: 2px solid var(--gold);
+    background: rgba(212, 168, 83, 0.04); border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+  .quote-block blockquote {
+    font-family: 'Noto Serif SC', serif; font-size: 20px; font-weight: 600;
+    color: var(--gold-light); line-height: 1.8; font-style: italic;
+  }
+  .quote-block cite {
+    display: block; margin-top: 12px; font-size: 13px; font-style: normal;
+    color: var(--text-muted); letter-spacing: 2px;
+  }
+
+  /* Interconnection diagram */
+  .interconnect {
+    display: flex; align-items: center; justify-content: center; gap: 0;
+    padding: 40px 0; flex-wrap: wrap;
+  }
+  .inter-node {
+    width: 120px; height: 120px; border-radius: 50%; display: flex;
+    flex-direction: column; align-items: center; justify-content: center;
+    border: 1px solid var(--glass-border); backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px); transition: var(--transition);
+  }
+  .inter-node:hover { transform: scale(1.05); }
+  .inter-node.zhi { background: rgba(91, 160, 208, 0.1); border-color: rgba(91, 160, 208, 0.3); }
+  .inter-node.xing { background: rgba(111, 191, 139, 0.1); border-color: rgba(111, 191, 139, 0.3); }
+  .inter-node.gan { background: rgba(212, 132, 106, 0.1); border-color: rgba(212, 132, 106, 0.3); }
+  .inter-node .label { font-size: 12px; color: var(--text-muted); letter-spacing: 3px; }
+  .inter-node .value { font-family: 'Noto Serif SC', serif; font-size: 22px; font-weight: 700; }
+  .inter-node.zhi .value { color: var(--accent-zhi); }
+  .inter-node.xing .value { color: var(--accent-xing); }
+  .inter-node.gan .value { color: var(--accent-gan); }
+  .inter-arrow {
+    width: 60px; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
+    position: relative;
+  }
+  .inter-arrow::after {
+    content: '→'; position: absolute; right: -4px; top: -10px;
+    color: var(--text-muted); font-size: 14px;
+  }
+
+  /* Closing */
+  .closing {
+    text-align: center; padding: 60px 0 40px;
+  }
+  .closing h2 {
+    font-family: 'Noto Serif SC', serif; font-size: 32px; font-weight: 700;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #f0d68a, #d4a853);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .closing p {
+    color: var(--text-secondary); font-size: 16px; max-width: 600px; margin: 0 auto;
+  }
+  .closing-tags {
+    display: flex; justify-content: center; gap: 20px; margin-top: 32px; flex-wrap: wrap;
+  }
+  .tag {
+    padding: 8px 28px; border-radius: 100px; border: 1px solid var(--glass-border);
+    font-size: 14px; letter-spacing: 3px; backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .tag.tag-zhen { color: var(--accent-zhi); border-color: rgba(91, 160, 208, 0.3); }
+  .tag.tag-shan { color: var(--accent-xing); border-color: rgba(111, 191, 139, 0.3); }
+  .tag.tag-mei  { color: var(--accent-gan); border-color: rgba(212, 132, 106, 0.3); }
+
+  /* Book info footer */
+  .footer {
+    text-align: center; padding: 40px; color: var(--text-muted); font-size: 13px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+
+  /* Scroll-triggered reveal */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s, transform 0.8s;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Divider */
+  .divider {
+    width: 100px; height: 1px; background: linear-gradient(90deg, transparent, var(--text-muted), transparent);
+    margin: 0 auto 40px;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-ambient">
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+  <div class="bg-grid"></div>
+</div>
+
+<div class="main">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">幸福经济学  ·  专题一</div>
+    <h1>内求</h1>
+    <p class="hero-subtitle">知  ·  行  ·  感  合 一</p>
+    <div class="hero-deco"></div>
+  </section>
+
+  <!-- Overview -->
+  <section class="glass-card reveal" style="text-align:center;">
+    <div class="section-label">章节概述</div>
+    <p class="overview-text">
+      本章聚焦于<strong style="color:var(--gold-light);">"内求"</strong>这一幸福经济学的核心路径，探讨如何通过优化<strong>认知惯性</strong>、<strong>行为惯性</strong>与<strong>情绪惯性</strong>，实现<strong style="color:var(--gold-light);">"认知自洽、行为自我实现、情绪自如"</strong>的经常性达成。知是行之始，行是知之成，感是知行之和——三者互济共生，构成个体幸福的内在根基。
+    </p>
+  </section>
+
+  <!-- Three Pillars -->
+  <div class="pillars-grid">
+    <div class="pillar-card zhi reveal" style="animation-delay: 0s;">
+      <div class="pillar-icon">知</div>
+      <div class="pillar-sub">Cognition</div>
+      <h3>认知自洽</h3>
+      <p>取乎上而得其中，以正念"静存动磨"为主认知回路，达成内在信息和谐一致</p>
+      <div class="pillar-quote">"知不知，尚矣" — 老子</div>
+    </div>
+    <div class="pillar-card xing reveal" style="animation-delay: 0.15s;">
+      <div class="pillar-icon">行</div>
+      <div class="pillar-sub">Action</div>
+      <h3>行为自我实现</h3>
+      <p>躬身入局，以肌肉记忆替代空谈，在有价值之事中收获意义感与满足感</p>
+      <div class="pillar-quote">"知行合一" — 王阳明</div>
+    </div>
+    <div class="pillar-card gan reveal" style="animation-delay: 0.3s;">
+      <div class="pillar-icon">感</div>
+      <div class="pillar-sub">Emotion</div>
+      <h3>情绪自如</h3>
+      <p>管控头脑中的画面与逻辑呈现，以道治欲，达成此心光明的自由之境</p>
+      <div class="pillar-quote">"此心光明，夫复何求" — 王阳明</div>
+    </div>
+  </div>
+
+  <!-- Section 1: 知 -->
+  <section class="glass-card reveal zhi-section">
+    <div class="section-label">第一部分</div>
+    <h2 class="section-title" style="color:var(--accent-zhi);">优化认知惯性与"认知自洽"</h2>
+    <p class="overview-text" style="margin-bottom:28px;">
+      认知是幸福的起点。人穷其一生，知之甚少。唯有把好耳目关、优化折射系统、持续提升认知层次，方能生成更多有效判断与行动，减少内在精神消耗。
+    </p>
+    <ul class="detail-list">
+      <li>
+        <div class="detail-num">I</div>
+        <div class="detail-content">
+          <h4>取乎上</h4>
+          <p>多读经典、从实践获取真知、多接触高人、少刷垃圾视频——上乘信息激活提升认知，垃圾信息拉低认知。</p>
+        </div>
+      </li>
+      <li>
+        <div class="detail-num">II</div>
+        <div class="detail-content">
+          <h4>优化折射系统</h4>
+          <p>认知效率取决于上乘信息 + 至简至上至真的解读逻辑。以正念"静存动磨"为主认知回路，让头脑日渐清晰简约。</p>
+        </div>
+      </li>
+      <li>
+        <div class="detail-num">III</div>
+        <div class="detail-content">
+          <h4>生成有效判断与行动</h4>
+          <p>不能生成有效判断和行动的信息堆砌，只是生命能量的无谓消耗。学思结合，方得真知。</p>
+        </div>
+      </li>
+    </ul>
+    <div class="quote-block">
+      <blockquote>"不能用制造问题的同一认知水平去解决问题。"</blockquote>
+      <cite>— 阿尔伯特·爱因斯坦</cite>
+    </div>
+  </section>
+
+  <!-- Section 2: 行 -->
+  <section class="glass-card reveal xing-section">
+    <div class="section-label">第二部分</div>
+    <h2 class="section-title" style="color:var(--accent-xing);">优化行为惯性与"行为自我实现"</h2>
+    <p class="overview-text" style="margin-bottom:28px;">
+      一步实际行动比一打纲领更重要。至上理念需内化为肌肉记忆与行为习惯，在有社会价值、天地价值之事中，让身体与心灵同频共振。
+    </p>
+    <ul class="detail-list">
+      <li>
+        <div class="detail-num">I</div>
+        <div class="detail-content">
+          <h4>行为习惯养成</h4>
+          <p>听闻百种驾车理论不如驾校七天训练。行为由习惯和习俗指导，至上理念需"静存动磨"为肌肉记忆。</p>
+        </div>
+      </li>
+      <li>
+        <div class="detail-num">II</div>
+        <div class="detail-content">
+          <h4>程序性记忆的力量</h4>
+          <p>身体养成"不由自主"的程序性记忆，效果有时优于描述性记忆。习惯养成、刻意练习、复利思维皆源于此。</p>
+        </div>
+      </li>
+      <li>
+        <div class="detail-num">III</div>
+        <div class="detail-content">
+          <h4>意义感与价值感</h4>
+          <p>有社会价值、天地价值之事做多了，内啡肽等积极神经递质分泌增加，意义感自然丰盈。行为被动懈怠则意义感匮乏。</p>
+        </div>
+      </li>
+    </ul>
+    <div class="quote-block">
+      <blockquote>"知之真切笃实处即是行，行之明觉精察处即是知。"</blockquote>
+      <cite>— 王阳明</cite>
+    </div>
+  </section>
+
+  <!-- Section 3: 感 -->
+  <section class="glass-card reveal gan-section">
+    <div class="section-label">第三部分</div>
+    <h2 class="section-title" style="color:var(--accent-gan);">优化情绪惯性与"情绪自如"</h2>
+    <p class="overview-text" style="margin-bottom:28px;">
+      学会管控头脑中的画面、逻辑与价值呈现。认知自洽度越高，情绪自如饱和度越高。运动、睡眠、静守与亲情体验，皆可改善情绪的物质基础。
+    </p>
+    <ul class="detail-list">
+      <li>
+        <div class="detail-num">I</div>
+        <div class="detail-content">
+          <h4>情绪体验的主观性</h4>
+          <p>外部之实"象"经不同折射系统生成不同"相"。认知自洽度越高，情绪自如饱和度越高——从接受走向满足，进而达至感恩。</p>
+        </div>
+      </li>
+      <li>
+        <div class="detail-num">II</div>
+        <div class="detail-content">
+          <h4>情绪体验的客观性</h4>
+          <p>认知与情绪均有物质基础：神经电活动、神经化学活动。适度运动、充足睡眠、守静练习可改善情绪物质基础。</p>
+        </div>
+      </li>
+      <li>
+        <div class="detail-num">III</div>
+        <div class="detail-content">
+          <h4>情绪的生理基础</h4>
+          <p>VTA（愉悦中枢）、多巴胺、纹状体、前额皮质、伏隔核、海马体——情绪有其精密的神经生物学生理机制。</p>
+        </div>
+      </li>
+    </ul>
+    <div class="quote-block">
+      <blockquote>"以道治欲，则乐而不乱；以欲忘道，则惑而不乐。"</blockquote>
+      <cite>— 荀子</cite>
+    </div>
+  </section>
+
+  <!-- Interconnection -->
+  <section class="glass-card reveal" style="text-align:center;">
+    <div class="section-label">三者互济</div>
+    <h2 class="section-title">知 · 行 · 感 合一</h2>
+    <div class="interconnect">
+      <div class="inter-node zhi">
+        <span class="label">认知</span>
+        <span class="value">知</span>
+      </div>
+      <div class="inter-arrow"></div>
+      <div class="inter-node xing">
+        <span class="label">行为</span>
+        <span class="value">行</span>
+      </div>
+      <div class="inter-arrow"></div>
+      <div class="inter-node gan">
+        <span class="label">感受</span>
+        <span class="value">感</span>
+      </div>
+    </div>
+    <p style="color:var(--text-secondary); font-size:15px; max-width:600px; margin:0 auto;">
+      认知是行为之始，行为是认知之成，感受是知行之和。三者相融互济，方为幸福之道的内在完整闭环。
+    </p>
+  </section>
+
+  <!-- Closing -->
+  <section class="closing reveal">
+    <h2>真 · 善 · 美</h2>
+    <p>
+      认知求 <strong style="color:var(--accent-zhi);">"真"</strong>，行为求 <strong style="color:var(--accent-xing);">"善"</strong>，感受求 <strong style="color:var(--accent-gan);">"美"</strong>。
+      多经验一次当下之"真"思、"善"行、"美"感，感知能力便提升一次。
+    </p>
+    <div class="divider"></div>
+    <div class="closing-tags">
+      <span class="tag tag-zhen">认知 · 至真</span>
+      <span class="tag tag-shan">行为 · 至善</span>
+      <span class="tag tag-mei">感受 · 至美</span>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer">
+    《幸福之道——幸福经济学实践版》第三版 · 倪志良、赵春玲 著 · 2025
+  </div>
+
+</div>
+
+<script>
+  // Scroll reveal animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Interconnect hover chain effect
+  const nodes = document.querySelectorAll('.inter-node');
+  nodes.forEach(node => {
+    node.addEventListener('mouseenter', () => {
+      nodes.forEach(n => {
+        n.style.boxShadow = '0 0 30px rgba(255,255,255,0.05)';
+        n.style.transform = 'scale(1.02)';
+      });
+    });
+    node.addEventListener('mouseleave', () => {
+      nodes.forEach(n => {
+        n.style.boxShadow = '';
+        n.style.transform = '';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
